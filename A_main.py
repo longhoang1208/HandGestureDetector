@@ -12,16 +12,16 @@ Project/
 │
 ├── data/
 │   │
-│   ├── processed/        <- dataset directory
-│   │   ├── Xin chào/     <- class name
-│   │   │   ├── 0.npy     <- processed data
+│   ├── processed/        ← dataset directory
+│   │   ├── Xin chào/     ← class name
+│   │   │   ├── 0.npy     ← processed data
 │   │   │   ├── 1.npy
 │   │   │   └── ...
 │   │   └── ...
 │   │
-│   └── training_plot/    <- training plots directory
-│       ├── training_plot.png     <- accuracy, loss
-│       └── confusion_matrix.png  <- confusion matrix
+│   └── training_plot/    ← training plots directory
+│       ├── training_plot.png     ← accuracy, loss
+│       └── confusion_matrix.png  ← confusion matrix
 │
 ├── labels/
 │   │
