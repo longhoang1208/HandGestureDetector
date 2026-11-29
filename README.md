@@ -74,14 +74,17 @@ Có 4 module chính:
 d:/Project/
 │
 ├── Users/
-│   └── default_user/
-│       ├── labels/
-│       │   ├── labels.json
-│       │   └── ...
-│       │
-│       └── models/
-│           ├── model.keras
-│           └── ...
+│   ├── default_user/
+│   │   ├── labels/
+│   │   │   ├── labels.json
+│   │   │   └── ...
+│   │   │
+│   │   └── models/
+│   │       ├── model.keras
+│   │       └── ...
+│   │
+│   └── <user_1>/
+│       └── ...
 │
 ├── voices/
 │   ├── voices en_US-lessac-medium.onnx
@@ -95,10 +98,10 @@ d:/Project/
 ├── _landmark.py
 ├── _tts_module.py
 │
-├── a1_data_collect_module.py    <- Thu thập dữ liệu
-├── a2_model_training_module.py  <- Huấn luyện mô hình
-├── b1_module1_single_sign.py    <- Nhận diện ký hiệu lẻ
-├── a2_module2_multi_sign.py     <- Nhận diện chuỗi ký hiệu
+├── a1_data_collect_module.py   ← Thu thập dữ liệu
+├── a2_model_training_module.py ← Huấn luyện mô hình
+├── b1_module1_single_sign.py   ← Nhận diện ký hiệu lẻ
+├── a2_module2_multi_sign.py    ← Nhận diện chuỗi ký hiệu
 │
 ├── A_main.py
 │
