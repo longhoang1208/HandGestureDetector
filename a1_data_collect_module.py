@@ -19,7 +19,7 @@ data/
 │
 └── training_plot/    <- Training plots directory
     ├── training_plot.png     <- accuracy, loss
-    └── confusion_matrix.png  <- Confusion matrix
+    └── confusion_matrix.png  <- confusion matrix
 --------------------------------------------------
 """
 
