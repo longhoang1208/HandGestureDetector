@@ -20,7 +20,7 @@ utils/__pycache__/
 !modules/*
 modules/__pycache__/
 
-!A_main.py
+!main.py
 
 !resources_rc.py
 !README.md
