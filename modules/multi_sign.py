@@ -8,11 +8,11 @@ Description : Module nhận diện chuỗi cử chỉ.
 """
 
 
-from _tts_module import speaker_init
-from _detector import ModuleSetUp
-from _detector import Detector
-from _landmark import draw_landmarks
-from _config  import config
+from utils._tts_module import speaker_init
+from utils._detector import ModuleSetUp
+from utils._detector import Detector
+from utils._landmark import draw_landmarks
+from utils._config  import config
 
 import cv2
 import time

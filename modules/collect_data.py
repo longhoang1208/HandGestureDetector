@@ -24,11 +24,11 @@ data/
 """
 
 
-from _detector import DetectorConfigurations
-from _landmark import extract_landmarks
-from _landmark import draw_landmarks
-from _landmark import lm_shape
-from _config   import config
+from utils._detector import DetectorConfigurations
+from utils._landmark import extract_landmarks
+from utils._landmark import draw_landmarks
+from utils._landmark import lm_shape
+from utils._config   import config
 
 import cv2
 import mediapipe as mp

@@ -86,26 +86,34 @@ d:/Project/
 │   └── <user_1>/
 │       └── ...
 │
+├── labels/
+│   └── labels.json
+│
+├── models/
+│   └── model.keras
+│
 ├── voices/
 │   ├── voices en_US-lessac-medium.onnx
 │   └── en_US-lessac-medium.onnx.json
 │
-├── resources.qrc
+├── utils/
+│   ├── _config.py
+│   ├── _detector.py
+│   ├── _landmark.py
+│   ├── _tts_module.py
+│   └── init.py
+│
+├── modules/
+│   ├── collect_data.py  ← Thu thập dữ liệu
+│   ├── train_model.py   ← Huấn luyện mô hình
+│   ├── single_sign.py   ← Nhận diện ký hiệu lẻ
+│   └── multi_sign.py    ← Nhận diện chuỗi ký hiệu
+│
+├── main.py
+│
+├── requirements.txt
 ├── resources_rc.py
-│
-├── _config.py
-├── _detector.py
-├── _landmark.py
-├── _tts_module.py
-│
-├── a1_data_collect_module.py   ← Thu thập dữ liệu
-├── a2_model_training_module.py ← Huấn luyện mô hình
-├── b1_module1_single_sign.py   ← Nhận diện ký hiệu lẻ
-├── a2_module2_multi_sign.py    ← Nhận diện chuỗi ký hiệu
-│
-├── A_main.py
-│
-└── requirements.txt
+└── resources.qrc
 ```
 
 ## Cấu trúc lưu dữ liệu huấn luyện mô hình

@@ -39,9 +39,9 @@ from pathlib import Path
 import os
 import json
 import time
-from _config import config as cf
-from _landmark import single_hand_shape
-from _landmark import pose_shape
+from utils._config import config as cf
+from utils._landmark import single_hand_shape
+from utils._landmark import pose_shape
 
 from PySide6.QtCore import QThread
 from PySide6.QtCore import Signal

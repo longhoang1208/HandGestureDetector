@@ -38,9 +38,9 @@ from PySide6.QtWidgets import QProgressBar
 from PySide6.QtWidgets import QComboBox
 from PySide6.QtWidgets import QStackedWidget
 
-from _landmark   import extract_landmarks
-from _config     import config
-from _tts_module import delete_speaker
+from utils._landmark   import extract_landmarks
+from utils._config     import config
+from utils._tts_module import delete_speaker
 
 """
 -----------------------------------
