@@ -162,7 +162,7 @@ Users/
 
 ### Lệnh chạy chương trình
 ```bash
-python A_main.py
+python main.py
 ```
 
 ### Biên dịch mã nguồn sang file thực thi
@@ -173,7 +173,7 @@ pip install pyinstaller
 
 #### Lệnh biên dịch:
 ```bash
-pyinstaller A_main.py --name HandGestureDetector --windowed --onedir --collect-all mediapipe --collect-all tensorflow --collect-all piper --add-data "voices;voices"
+pyinstaller main.py --name HandGestureDetector --windowed --onedir --collect-all mediapipe --collect-all tensorflow --collect-all piper --add-data "voices;voices"
 ```
 
 #### Setup môi trường
