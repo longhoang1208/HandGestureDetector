@@ -48,7 +48,7 @@ Có 4 module chính:
 ### Nhận diện ký hiệu
 - Cửa sổ camera sẽ hiện ra, người dùng thực hiện cử chỉ trước camera và model sẽ dự đoán câu/từ.
 - Nhấn nút read aloud để bật/tắt chế độ đọc thành tiếng.
-- Nhấn nut stop để tạm dừng chương trình, đổi model và bộ nhãn.
+- Nhấn nút stop để tạm dừng chương trình, đổi model và bộ nhãn.
 
 ---
 
