@@ -73,28 +73,46 @@ Có 4 module chính:
 ```text
 d:/Project/
 │
+├── labels/                 ← các bộ nhãn được chuẩn bị sẵn
+│   ├── asl_labels.json     ← bộ nhãn asl
+│   ├── asl_labels_vi.json  ← bộ nhãn asl - dịch sang tiếng Việt
+│   └── medic_labels.json   ← bộ nhãn ký hiệu trong y tế
+│
+├── models/                 ← các mô hình được chuẩn bị sẵn
+│   ├── asl_model.keras     ← mô hình cho bộ ký hiệu asl
+│   └── medic_model.keras   ← mô hình cho bộ ký hiệu y tế
+│
+├── modules/
+│   ├── collect_data.py     ← Thu thập dữ liệu
+│   ├── train_model.py      ← Huấn luyện mô hình
+│   ├── single_sign.py      ← Nhận diện ký hiệu lẻ
+│   └── multi_sign.py       ← Nhận diện chuỗi ký hiệu
+│
 ├── Users/
 │   ├── default_user/
+│   │   ├── data/
+│   │   │   ├── processed/        ← dataset directory
+│   │   │   │   ├── Xin chào/     ← class name
+│   │   │   │   │   ├── 0.npy     ← processed data
+│   │   │   │   │   ├── 1.npy
+│   │   │   │   │   └── ...
+│   │   │   │   └── ...
+│   │   │   │
+│   │   │   └── training_plot/    ← training plots directory
+│   │   │       ├── training_plot.png     ← accuracy, loss
+│   │   │       └── confusion_matrix.png  ← confusion matrix
+│   │   │
 │   │   ├── labels/
-│   │   │   ├── labels.json
-│   │   │   └── ...
+│   │   │   ├── asl_labels.json
+│   │   │   ├── asl_labels_vi.json
+│   │   │   └── medic_labels.json
 │   │   │
 │   │   └── models/
-│   │       ├── model.keras
-│   │       └── ...
-│   │
+│   │       ├── asl_model.keras
+│   │       └── medic_model.keras
+│   │    
 │   └── <user_1>/
 │       └── ...
-│
-├── labels/
-│   └── labels.json
-│
-├── models/
-│   └── model.keras
-│
-├── voices/
-│   ├── voices en_US-lessac-medium.onnx
-│   └── en_US-lessac-medium.onnx.json
 │
 ├── utils/
 │   ├── _config.py
@@ -103,11 +121,9 @@ d:/Project/
 │   ├── _tts_module.py
 │   └── init.py
 │
-├── modules/
-│   ├── collect_data.py  ← Thu thập dữ liệu
-│   ├── train_model.py   ← Huấn luyện mô hình
-│   ├── single_sign.py   ← Nhận diện ký hiệu lẻ
-│   └── multi_sign.py    ← Nhận diện chuỗi ký hiệu
+├── voices/
+│   ├── voices en_US-lessac-medium.onnx
+│   └── en_US-lessac-medium.onnx.json
 │
 ├── main.py
 │
