@@ -2,7 +2,7 @@
 =========================================================
 HAND GESTURE DETECTOR
 =========================================================
-File name   : A_main.py
+File name   : main.py
 Description : The main source code of the software
 
 ---------------------------------------------------------
@@ -10,45 +10,60 @@ PROJECT STRUCTURE
 ---------------------------------------------------------
 Project/
 │
-├── data/
-│   │
-│   ├── processed/        ← dataset directory
-│   │   ├── Xin chào/     ← class name
-│   │   │   ├── 0.npy     ← processed data
-│   │   │   ├── 1.npy
-│   │   │   └── ...
-│   │   └── ...
-│   │
-│   └── training_plot/    ← training plots directory
-│       ├── training_plot.png     ← accuracy, loss
-│       └── confusion_matrix.png  ← confusion matrix
-│
 ├── labels/
-│   │
 │   ├── asl_labels.json
-│   └── ...
+│   ├── asl_labels_vi.json
+│   └── medic_labels.json
 │
 ├── models/
-│   │
 │   ├── asl_model.keras
-│   └── ...
+│   └── medic_model.keras
+│
+├── modules/
+│   ├── collect_data.py  ← Thu thập dữ liệu
+│   ├── train_model.py   ← Huấn luyện mô hình
+│   ├── single_sign.py   ← Nhận diện ký hiệu lẻ
+│   └── multi_sign.py    ← Nhận diện chuỗi ký hiệu
+│
+├── Users/
+│   ├── default_user/
+│   │   ├── data/
+│   │   │   ├── processed/        ← dataset directory
+│   │   │   │   ├── Xin chào/     ← class name
+│   │   │   │   │   ├── 0.npy     ← processed data
+│   │   │   │   │   ├── 1.npy
+│   │   │   │   │   └── ...
+│   │   │   │   └── ...
+│   │   │   │
+│   │   │   └── training_plot/    ← training plots directory
+│   │   │       ├── training_plot.png     ← accuracy, loss
+│   │   │       └── confusion_matrix.png  ← confusion matrix
+│   │   │
+│   │   ├── labels/
+│   │   │   ├── labels.json
+│   │   │   └── ...
+│   │   │
+│   │   └── models/
+│   │       ├── model.keras
+│   │       └── ...
+│   │    
+│   └── <user_1>/
+│       └── ...
+│
+├── utils/
+│   ├── _config.py
+│   ├── _detector.py
+│   ├── _landmark.py
+│   ├── _tts_module.py
+│   └── init.py
 │
 ├── voices/
-│   │
 │   ├── en_US-lessac-medium.onnx
 │   └── en_US-lessac-medium.onnx.json
 │
-├── _configurations.py
-├── _detector.py
-├── _landmarks_module.py
-├── _tts_module.py
+├── main.py
 │
-├── A_main.py
-│
-├── a1_data_collect_module.py
-├── a2_model_training_module.py
-├── b1_module1_single_sign.py
-└── b2_module2_multi_signs.py
+└── resources_rc.py
 ---------------------------------------------------------
 """
 
