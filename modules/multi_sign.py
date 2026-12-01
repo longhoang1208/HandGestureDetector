@@ -2,7 +2,7 @@
 ==================================================
 MULTI-SIGN MODULE
 ==================================================
-File name   : b2_module2_multi_sign.py
+File name   : multi_sign.py
 Description : Module nhận diện chuỗi cử chỉ.
 --------------------------------------------------
 """

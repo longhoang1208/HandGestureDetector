@@ -2,7 +2,7 @@
 ==================================================
 SINGLE-SIGN MODULE
 ==================================================
-File name   : b1_module1_single_sign.py
+File name   : single_sign.py
 Description : Module nhận diện từng cử chỉ
               riêng lẻ.
 --------------------------------------------------

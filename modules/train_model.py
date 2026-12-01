@@ -2,7 +2,7 @@
 ==================================================
 MODEL TRAINING MODULE
 ==================================================
-File name   : a2_model_training_module.py
+File name   : train_model.py
 Description : Train BiLSTM model from the
               collected dataset.
 --------------------------------------------------

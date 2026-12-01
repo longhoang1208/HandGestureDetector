@@ -2,7 +2,7 @@
 ==================================================
 DATA COLLECT MODULE
 ==================================================
-File name   : a1_data_collect_module.py
+File name   : collect_data.py
 Description : Training dataset collecting module.
 
 --------------------------------------------------
