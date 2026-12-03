@@ -29,7 +29,7 @@ Mô hình deep learning có thể được huấn luyện riêng cho từng đ�
 
 ## Chi tiết sản phẩm
 
-Có 4 module chính:
+### 4 module chính
 - Thu thập dữ liệu của các ký hiệu muốn dùng để nhận diện.
 - Huấn luyện mô hình để nhận diện các ký hiệu.
 - Nhận diện các ký hiệu riêng lẻ.
