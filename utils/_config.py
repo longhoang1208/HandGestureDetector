@@ -11,7 +11,7 @@ Description : Initialize the common variables
 
 class config:
     def __init__(self):
-        self.users_dir  = "Users"
+        self.users_dir = "Users"
         self.default_user_dir = "default_user"
         
         self.labels_dir = "labels"
@@ -48,3 +48,11 @@ class config:
         self.minNumSample = 10
         self.maxNumSample = 50
 
+        self.splitter_width = 3
+        self.splitter_style = """
+            QSplitter::handle:horizontal {
+                background: #4A4A4A;
+            }
+        """
+
+        self.sidebar_min_width = 200

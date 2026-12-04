@@ -93,6 +93,8 @@ from PySide6.QtWidgets import QSizePolicy
 from PySide6.QtWidgets import QTreeView
 from PySide6.QtWidgets import QLineEdit
 from PySide6.QtWidgets import QFileSystemModel
+from PySide6.QtWidgets import QSplitter
+from PySide6.QtWidgets import QMainWindow
 
 from PySide6.QtCore import QDir
 from PySide6.QtCore import QFileSystemWatcher
@@ -111,16 +113,17 @@ CFG = config()
 SELECT USER PAGE
 -------------------------------------------------------------
 """
-class SelectUserPage(QWidget):
+class SelectUserPage(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.page_layout = QHBoxLayout(self)
-        self.main_layout = QVBoxLayout()
+        self.main_widget = QWidget()
+        self.main_widget.setMinimumWidth(CFG.default_frame_size[0]//2)
+        self.main_layout = QVBoxLayout(self.main_widget)
 
         self.user_list = QComboBox()
         self.user_list.setFont(QFont('Arial', 14))
-        self.user_list.setFixedWidth(300)
+        self.user_list.setFixedSize(CFG.inputSize[0], CFG.inputSize[1])
         self.user_list.setEditable(True)
 
         # Hiển thị danh sách 
@@ -137,7 +140,6 @@ class SelectUserPage(QWidget):
 
         # Create user button
         self.create_btn = QPushButton("New user")
-        self.create_btn.setMaximumWidth(200)
 
         # Arrange layout
         self.main_layout.addStretch()
@@ -165,14 +167,28 @@ class SelectUserPage(QWidget):
         self.tree.setRootIndex(
             self.file_model.index(CFG.users_dir)
         )
-        self.tree.setMaximumWidth(200)
 
-        self.right_layout = QVBoxLayout()
+        self.right_widget = QWidget()
+        self.right_widget.setMinimumWidth(CFG.sidebar_min_width)
+
+        self.right_layout = QVBoxLayout(self.right_widget)
+        self.right_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.right_layout.addWidget(self.tree)
         self.right_layout.addWidget(self.create_btn)
 
-        self.page_layout.addLayout(self.main_layout)
-        self.page_layout.addLayout(self.right_layout)
+        self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.addWidget(self.main_widget)
+        self.splitter.addWidget(self.right_widget)
+        
+        self.splitter.setHandleWidth(CFG.splitter_width)
+        self.splitter.setStyleSheet(CFG.splitter_style)
+        self.splitter.setChildrenCollapsible(False)
+
+        self.splitter.setSizes([
+            CFG.default_frame_size[0]-CFG.sidebar_min_width,
+            CFG.sidebar_min_width
+        ])
+        self.setCentralWidget(self.splitter)
 
     def refresh_users(self, changed_path=None):
         self.user_list.blockSignals(True)
@@ -181,16 +197,17 @@ class SelectUserPage(QWidget):
         self.user_list.blockSignals(False)
 
 
-class CreateUserPage(QWidget):
+class CreateUserPage(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.page_layout = QHBoxLayout(self)
-        self.main_layout = QVBoxLayout()
+        self.main_widget = QWidget()
+        self.main_widget.setMinimumWidth(CFG.default_frame_size[0]//2)
+        self.main_layout = QVBoxLayout(self.main_widget)
 
         self.input = QLineEdit()
         self.input.setPlaceholderText("Enter new user name")
-        self.input.setMaximumSize(CFG.inputSize[0], CFG.inputSize[1])
+        self.input.setFixedSize(CFG.inputSize[0], CFG.inputSize[1])
 
         self.create_btn = QPushButton("Create user")
         self.create_btn.setMaximumWidth(CFG.button_width)
@@ -215,10 +232,21 @@ class CreateUserPage(QWidget):
         self.tree.setRootIndex(
             self.file_model.index(CFG.users_dir)
         )
-        self.tree.setMaximumWidth(200)
 
-        self.right_layout = QVBoxLayout()
+        self.right_widget = QWidget()
+        self.right_widget.setMinimumWidth(CFG.sidebar_min_width)
+        
+        self.right_layout = QVBoxLayout(self.right_widget)
+        self.right_layout.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.right_layout.addWidget(self.tree)
+
+        self.splitter = QSplitter(Qt.Orientation.Horizontal)
+        self.splitter.addWidget(self.main_widget)
+        self.splitter.addWidget(self.right_widget)
+        
+        self.splitter.setHandleWidth(CFG.splitter_width)
+        self.splitter.setStyleSheet(CFG.splitter_style)
+        self.splitter.setChildrenCollapsible(False)
 
         self.main_layout.addStretch()
         self.main_layout.addWidget(self.input)
@@ -226,8 +254,11 @@ class CreateUserPage(QWidget):
         self.main_layout.addStretch()
         self.main_layout.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
-        self.page_layout.addLayout(self.main_layout)
-        self.page_layout.addLayout(self.right_layout)
+        self.splitter.setSizes([
+            CFG.default_frame_size[0]-CFG.sidebar_min_width,
+            CFG.sidebar_min_width
+        ])
+        self.setCentralWidget(self.splitter)
 
     def create_user(self):
         if self.input.text():
